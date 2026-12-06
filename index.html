@@ -1,403 +1,539 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Invitación Graduación | Ricardo Flores Magón</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --navy-dark: #070B19;
-            --navy-light: #111A30;
-            --gold-light: #FBF5B7;
-            --gold-main: #D4AF37;
-            --gold-dark: #AA771C;
-        }
-        body {
-            background-color: var(--navy-dark);
-            color: #F8F9FA;
-            font-family: 'Montserrat', sans-serif;
-            overflow-x: hidden;
-            margin: 0;
-        }
-        h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
-        .cursive { font-family: 'Great Vibes', cursive; }
-        
-        .gold-text {
-            background: linear-gradient(to right, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-        
-        .gold-bg {
-            background: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728);
-            color: var(--navy-dark);
-        }
-
-        /* --- EFECTOS Y ANIMACIONES --- */
-        .glass-card {
-            background: rgba(17, 26, 48, 0.6);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(212, 175, 55, 0.2);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-
-        .floating {
-            animation: float 4s ease-in-out infinite;
-        }
-
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-            100% { transform: translateY(0px); }
-        }
-
-        /* Animaciones al hacer Scroll */
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .reveal-zoom {
-            opacity: 0;
-            transform: scale(0.8);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
-        }
-        .reveal-zoom.active {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        /* --- CORRECCIÓN TIMELINE PARA CELULARES --- */
-        .timeline-container { position: relative; }
-        
-        .timeline-container::before {
-            content: '';
-            position: absolute;
-            top: 0; bottom: 0;
-            width: 2px;
-            background: linear-gradient(to bottom, transparent, var(--gold-main), transparent);
-            left: 20px; /* Celular */
-            transform: translateX(-50%);
-        }
-        
-        .timeline-item { 
-            position: relative; 
-            margin-bottom: 3rem; 
-            display: flex;
-            flex-direction: column;
-            padding-left: 50px; /* Celular */
-            text-align: left;
-        }
-
-        .timeline-dot {
-            width: 14px; height: 14px;
-            background: var(--gold-light);
-            border: 3px solid var(--navy-dark);
-            border-radius: 50%;
-            position: absolute;
-            top: 5px;
-            left: 20px; /* Celular */
-            transform: translateX(-50%);
-            box-shadow: 0 0 10px var(--gold-main);
-            z-index: 2;
-        }
-
-        @media (min-width: 768px) {
-            .timeline-container::before { left: 50%; }
-            .timeline-item { flex-direction: row; padding-left: 0; text-align: center; }
-            .timeline-item .left-content { width: 50%; padding-right: 3rem; text-align: right; }
-            .timeline-item .right-content { width: 50%; padding-left: 3rem; text-align: left; }
-            .timeline-dot { left: 50%; top: 50%; transform: translate(-50%, -50%); }
-            
-            .timeline-item:nth-child(even) .left-content { order: 2; text-align: left; padding-right: 0; padding-left: 3rem; }
-            .timeline-item:nth-child(even) .right-content { order: 1; text-align: right; padding-left: 0; padding-right: 3rem; }
-        }
-
-        /* Canvas de Estrellitas animadas */
-        #confetti {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-            opacity: 0.8;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitación de Graduación</title>
+<meta name="description" content="Invitación a la ceremonia de graduación · Esc. Prim. Ricardo Flores Magón">
+<meta property="og:title" content="¡Estás invitado a nuestra graduación!">
+<meta property="og:description" content="Generación 2021 – 2027 · Esc. Prim. Ricardo Flores Magón">
+<meta property="og:image" content="LOGO.jpg">
+<meta name="theme-color" content="#081124">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, tierno, celebratorio — una invitación impresa de lujo.
+   IDEA: un sobre lacrado con el búho de la escuela; al abrirlo sale la invitación.
+   PICTURE: sobre + sello de cera, luego un arco dorado con laureles y polvo de oro.
+   COLOUR/TYPE: azul medianoche, oro champaña, marfil y un toque de vino (cera). Cormorant + Pinyon Script + Jost.
+   LAYOUT: secciones a todo lo ancho, una columna central de 720px, tarjeta de marfil como “papel”. */
+:root{
+  color-scheme:dark;
+  --noche:#081124; --noche2:#0d1a36; --tinta:#eef0f6; --suave:#aab3c8;
+  --oro:#d9b45a; --oro2:#f3dfa2; --oro3:#9c7a2c; --marfil:#fbf6ea; --papel-tinta:#1c2340; --vino:#7d1730;
+  --foil:linear-gradient(100deg,#a8822f 0%,#f6e3a6 28%,#c99d3f 50%,#fff1c4 70%,#a8822f 100%);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--noche);color:var(--tinta);font:300 17px/1.65 'Jost',system-ui,sans-serif;overflow-x:clip}
+body.cerrado{overflow:hidden;height:100vh}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0;line-height:1.05;text-wrap:balance}
+.script{font-family:'Pinyon Script',cursive;font-weight:400}
+.foil{background:var(--foil);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 6s linear infinite}
+@keyframes brillo{to{background-position:200% center}}
+.band{position:relative;z-index:2;padding:clamp(64px,9vw,120px) max(6vw,20px)}
+.col{max-width:720px;margin:0 auto}
+.rev{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rev.on{opacity:1;transform:none}
+.orn{display:block;width:180px;height:18px;margin:18px auto;color:var(--oro)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 26px;border-radius:999px;font:500 15px 'Jost',sans-serif;letter-spacing:.02em;text-decoration:none;cursor:pointer;border:1px solid var(--oro);color:var(--oro2);background:transparent;transition:background .25s,color .25s,transform .25s}
+.btn:hover{background:var(--oro);color:var(--noche);transform:translateY(-2px)}
+.btn.lleno{background:var(--foil);background-size:200% auto;color:#1a1408;border-color:transparent}
+.btn.lleno:hover{background-position:100% center}
+.btn svg{width:20px;height:20px;flex:none}
+:focus-visible{outline:2px solid var(--oro2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+</style>
 </head>
-<body class="selection:bg-[#D4AF37] selection:text-black relative">
+<body class="cerrado">
 
-    <!-- Animación de fondo (Estrellitas) -->
-    <canvas id="confetti"></canvas>
+<!-- Polvo de oro de fondo -->
+<canvas id="polvo" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none"></canvas>
+<!-- Lluvia de birretes (encima de todo) -->
+<canvas id="fiesta" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:200;pointer-events:none"></canvas>
 
-    <!-- LOGO DE LA ESCUELA -->
-    <img src="LOGO.jpg" alt="Logo" class="absolute top-6 left-6 md:top-8 md:left-8 w-20 h-20 md:w-24 md:h-24 object-contain rounded-full border-2 border-[#D4AF37] shadow-[0_0_15px_rgba(212,175,55,0.5)] z-50 floating bg-white">
+<!-- ============ SOBRE LACRADO ============ -->
+<style>
+#sobre{position:fixed;inset:0;z-index:100;display:grid;place-items:center;align-content:center;gap:34px;padding:24px;
+  background:radial-gradient(120% 80% at 50% 30%,#14244a 0%,var(--noche) 60%,#04080f 100%);transition:opacity 1s ease,visibility 1s}
+#sobre.fuera{opacity:0;visibility:hidden}
+.para{text-align:center}
+.para small{display:block;color:var(--suave);font-size:14px;letter-spacing:.06em}
+.para b{display:block;font:600 clamp(28px,6vw,40px)/1.1 'Cormorant Garamond',serif;color:var(--oro2);margin-top:4px}
+.env{position:relative;width:min(86vw,470px);aspect-ratio:1.48;perspective:1400px}
+.env>*{position:absolute;left:0;right:0}
+.e-fondo{inset:0;border-radius:8px;background:linear-gradient(160deg,#16274f,#0b1530);box-shadow:0 40px 80px -20px rgba(0,0,0,.8),0 0 0 1px rgba(217,180,90,.35) inset}
+.carta{left:6%;right:6%;top:7%;bottom:8%;border-radius:4px;background:var(--marfil);color:var(--papel-tinta);display:grid;place-items:center;text-align:center;z-index:1;
+  transition:transform 1.1s cubic-bezier(.3,.8,.2,1) .95s;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.carta span{font:500 clamp(14px,3.4vw,18px) 'Cormorant Garamond',serif;letter-spacing:.08em;color:#7b6a3e;margin-top:-34%}
+.e-frente{inset:0;z-index:2;border-radius:8px;background:linear-gradient(170deg,#1b2f5e 0%,#0f1d40 100%);
+  clip-path:polygon(0 0,50% 54%,100% 0,100% 100%,0 100%);box-shadow:0 0 0 1px rgba(217,180,90,.3) inset}
+.e-frente::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 49.6%,rgba(217,180,90,.35) 50%,transparent 50.4%),linear-gradient(to top left,transparent 49.6%,rgba(217,180,90,.35) 50%,transparent 50.4%)}
+.solapa{top:0;height:62%;z-index:3;transform-origin:top center;transition:transform .9s cubic-bezier(.5,0,.3,1) .35s,z-index 0s .8s;
+  background:linear-gradient(180deg,#203868,#14254d);clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 6px 6px rgba(0,0,0,.4))}
+.solapa::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom left,transparent 49.5%,rgba(217,180,90,.55) 50%,transparent 50.6%),linear-gradient(to bottom right,transparent 49.5%,rgba(217,180,90,.55) 50%,transparent 50.6%)}
+.sello{position:absolute;left:50%;top:62%;width:clamp(92px,24vw,118px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:4;border:0;padding:0;cursor:pointer;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#b03250,var(--vino) 55%,#4a0b1b 100%);
+  box-shadow:0 10px 24px rgba(0,0,0,.55),inset 0 -6px 12px rgba(0,0,0,.35),inset 0 4px 8px rgba(255,255,255,.15);
+  transition:transform .5s ease,opacity .5s ease;animation:late 2.4s ease-in-out infinite}
+.sello::before{content:"";position:absolute;inset:-7px;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;background:inherit;z-index:-1;filter:brightness(.85)}
+.sello img{position:absolute;inset:14%;width:72%;height:72%;border-radius:50%;object-fit:cover;border:2px solid var(--oro);background:#fff}
+@keyframes late{50%{transform:translate(-50%,-50%) scale(1.06)}}
+.pista{color:var(--suave);font-size:15px;text-align:center;display:flex;align-items:center;gap:10px}
+.pista i{width:8px;height:8px;border-radius:50%;background:var(--oro);animation:late2 1.6s infinite}
+@keyframes late2{50%{opacity:.2}}
+#sobre.abre .sello{animation:none;transform:translate(-50%,-50%) scale(1.4);opacity:0}
+#sobre.abre .solapa{transform:rotateX(180deg);z-index:0}
+#sobre.abre .carta{transform:translateY(-62%)}
+#sobre.abre .pista{opacity:0}
+</style>
+<div id="sobre" role="dialog" aria-label="Invitación cerrada">
+  <div class="para"><small>Con cariño, para</small><b data-k="invitado">Ti y tu familia</b></div>
+  <div class="env">
+    <div class="e-fondo"></div>
+    <div class="carta"><span>Generación<br><b data-k="generacion">2021 – 2027</b></span></div>
+    <div class="e-frente"></div>
+    <div class="solapa"></div>
+    <button class="sello" id="abrir" aria-label="Abrir la invitación"><img src="LOGO.jpg" alt=""></button>
+  </div>
+  <p class="pista"><i></i>Toca el sello para abrir tu invitación</p>
+</div>
 
-    <!-- PORTADA -->
-    <header class="min-h-screen flex flex-col items-center justify-center text-center p-6 relative z-10">
-        <div class="w-full max-w-md md:max-w-2xl mt-12 reveal active">
-            
-            <!-- Icono Birrete -->
-            <svg class="w-16 h-16 mx-auto mb-2 text-[#D4AF37]" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 3L1 9L12 15L21 10.09V17H23V9M5 13.18V17.18L12 21L19 17.18V13.18L12 17L5 13.18Z"/>
-            </svg>
-            
-            <h2 class="cursive text-6xl md:text-8xl text-[#D4AF37] mb-2 drop-shadow-lg">Nuestra Graduación</h2>
-            <h3 class="text-sm md:text-lg tracking-[0.3em] uppercase mb-8 text-gray-300">Generación 2021 - 2027</h3>
-            
-            <div class="glass-card p-8 rounded-2xl reveal-zoom active relative overflow-hidden">
-                <div class="absolute -top-10 -right-10 w-32 h-32 bg-[#D4AF37] blur-[70px] opacity-20 rounded-full"></div>
-                
-                <p class="text-xs md:text-sm uppercase tracking-widest text-[#D4AF37] mb-2">Escuela Primaria</p>
-                <h1 class="text-3xl md:text-4xl font-bold mb-6 gold-text leading-tight">Ricardo Flores Magón</h1>
-                
-                <p class="font-light mb-8 italic text-gray-300">
-                    "Tenemos el gran honor de invitarte a celebrar nuestra fiesta de graduación."
-                </p>
+<!-- ============ PORTADA ============ -->
+<style>
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:96px max(5vw,18px) 70px;position:relative;z-index:2;
+  background:radial-gradient(70% 55% at 50% 42%,rgba(217,180,90,.16),transparent 70%),radial-gradient(100% 70% at 50% 0%,#13244b 0%,transparent 70%)}
+.arco{position:relative;width:min(100%,600px);padding:clamp(56px,9vw,84px) clamp(22px,6vw,64px) clamp(44px,7vw,64px);
+  border:1px solid rgba(217,180,90,.55);border-radius:300px 300px 18px 18px}
+.arco::before{content:"";position:absolute;inset:9px;border:1px solid rgba(217,180,90,.25);border-radius:292px 292px 12px 12px;pointer-events:none}
+.medalla{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);width:96px;height:96px;border-radius:50%;background:#fff;padding:4px;
+  box-shadow:0 0 0 2px var(--oro),0 0 0 8px var(--noche),0 0 0 9px rgba(217,180,90,.5),0 0 40px rgba(217,180,90,.35)}
+.medalla img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.hero .script{font-size:clamp(46px,11vw,78px);color:var(--oro2);line-height:1;display:block;margin-bottom:-.1em}
+.hero h1{font-size:clamp(46px,12vw,92px);font-weight:700;letter-spacing:.04em;line-height:.95}
+.gen{font:500 clamp(18px,4vw,24px) 'Cormorant Garamond',serif;color:var(--tinta);margin:14px 0 0;letter-spacing:.08em}
+.grupo{display:inline-block;margin-top:18px;padding:8px 20px;border-radius:999px;border:1px solid rgba(217,180,90,.5);background:rgba(217,180,90,.08);color:var(--oro2);font-size:15px}
+.escuela{margin:22px 0 0;color:var(--suave);font-size:15px}
+.escuela b{display:block;font:600 clamp(22px,5vw,30px)/1.15 'Cormorant Garamond',serif;color:var(--tinta);margin-top:2px}
+.fecha-h{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,22px);margin-top:26px;font-family:'Cormorant Garamond',serif}
+.fecha-h>span{font-size:clamp(15px,3.6vw,19px);color:var(--suave);letter-spacing:.06em;padding:6px 0;border-top:1px solid rgba(217,180,90,.45);border-bottom:1px solid rgba(217,180,90,.45);min-width:84px}
+.fecha-h strong{font-size:clamp(54px,13vw,80px);line-height:1;font-weight:700}
+.laurel{position:absolute;bottom:20px;width:clamp(54px,12vw,86px);color:var(--oro);opacity:.85}
+.laurel.i{left:-8px}.laurel.d{right:-8px;transform:scaleX(-1)}
+.baja{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);color:var(--suave);font-size:13px;text-decoration:none;display:grid;justify-items:center;gap:6px}
+.baja svg{width:20px;animation:baja 1.8s ease-in-out infinite}
+@keyframes baja{50%{transform:translateY(6px)}}
+@media(max-height:700px){.baja{display:none}}
+</style>
+<header class="hero" id="inicio">
+  <div class="arco rev">
+    <div class="medalla"><img src="LOGO.jpg" alt="Logo de la escuela"></div>
+    <span class="script">Nuestra</span>
+    <h1 class="foil">Graduación</h1>
+    <p class="gen">Generación <span data-k="generacion">2021 – 2027</span></p>
+    <span class="grupo" data-k="grupo">Sexto grado · Grupo A</span>
+    <p class="escuela"><span data-k="nivel">Escuela Primaria</span><b data-k="escuela">Ricardo Flores Magón</b></p>
+    <div class="fecha-h">
+      <span data-k="diaSemana">Viernes</span>
+      <strong class="foil" data-k="dia">09</strong>
+      <span><span data-k="mes">Julio</span> <span data-k="anio">2027</span></span>
+    </div>
+    <svg class="laurel i" viewBox="0 0 60 120" fill="currentColor" aria-hidden="true"><path d="M44 118C22 98 12 70 18 30" fill="none" stroke="currentColor" stroke-width="2"/><g id="hj"><ellipse cx="12" cy="40" rx="5" ry="11" transform="rotate(-25 12 40)"/><ellipse cx="28" cy="34" rx="4.5" ry="10" transform="rotate(30 28 34)"/></g><use href="#hj" y="20" x="-1"/><use href="#hj" y="40" x="1"/><use href="#hj" y="60" x="5"/><ellipse cx="20" cy="18" rx="4" ry="10"/></svg>
+    <svg class="laurel d" viewBox="0 0 60 120" fill="currentColor" aria-hidden="true"><use href="#hj"/><path d="M44 118C22 98 12 70 18 30" fill="none" stroke="currentColor" stroke-width="2"/><use href="#hj" y="20" x="-1"/><use href="#hj" y="40" x="1"/><use href="#hj" y="60" x="5"/><ellipse cx="20" cy="18" rx="4" ry="10"/></svg>
+  </div>
+  <a class="baja" href="#mensaje">Desliza<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 9l6 6 6-6"/></svg></a>
+</header>
 
-                <div class="border-t border-b border-[#D4AF37] border-opacity-30 py-4 mb-2">
-                    <p class="text-xs uppercase tracking-[0.2em] text-gray-400">Día del Evento</p>
-                    <p class="text-2xl md:text-3xl gold-text font-bold serif mt-1">9 DE JULIO DEL 2027</p>
-                </div>
-            </div>
-        </div>
-    </header>
+<!-- ============ MENSAJE (papel marfil) ============ -->
+<style>
+.papel{background:var(--marfil);color:var(--papel-tinta);border-radius:6px;padding:clamp(36px,7vw,64px) clamp(22px,6vw,60px);text-align:center;position:relative;
+  box-shadow:0 30px 70px -20px rgba(0,0,0,.7)}
+.papel::before{content:"";position:absolute;inset:12px;border:1px solid rgba(156,122,44,.45);border-radius:3px;pointer-events:none}
+.papel .script{font-size:clamp(38px,8vw,54px);color:var(--oro3);display:block;line-height:1.1}
+.papel p{max-width:52ch;margin:16px auto 0;font-size:clamp(16px,2.4vw,18px);color:#3b4060}
+.papel .cita{font:italic 500 clamp(21px,4vw,27px)/1.35 'Cormorant Garamond',serif;color:var(--papel-tinta);margin-top:22px}
+.papel .firma{margin-top:22px;font-size:15px;color:#7b6a3e}
+</style>
+<section class="band" id="mensaje">
+  <div class="col papel rev">
+    <span class="script">Querida <span data-k="invitado">familia</span></span>
+    <svg class="orn" viewBox="0 0 180 18" fill="none" stroke="#9c7a2c" aria-hidden="true"><path d="M0 9h70M110 9h70"/><path d="M90 2l7 7-7 7-7-7z" fill="#9c7a2c"/></svg>
+    <p class="cita" data-k="frase">“Seis años de aprender, jugar y crecer juntos. Hoy cerramos un capítulo y abrimos todos los demás.”</p>
+    <p>Con mucha alegría y gratitud, los alumnos de <b data-k="grupoCorto">6° A</b> tenemos el honor de invitarte a celebrar con nosotros la ceremonia de fin de cursos. Tu presencia hará este día aún más especial.</p>
+    <p class="firma">— Los graduados y su maestra, <span data-k="maestra">Profra. Laura Méndez Ruiz</span></p>
+  </div>
+</section>
 
-    <!-- CUENTA REGRESIVA -->
-    <section class="py-16 px-6 relative z-10 gold-bg text-center shadow-[0_0_50px_rgba(212,175,55,0.15)]">
-        <div class="max-w-3xl mx-auto reveal">
-            <h2 class="cursive text-4xl md:text-5xl mb-8 text-[#070B19]">¡El gran día se acerca!</h2>
-            
-            <div class="flex justify-center gap-3 md:gap-6">
-                <div class="flex flex-col items-center">
-                    <div class="w-16 h-16 md:w-24 md:h-24 bg-[#070B19] rounded-lg flex items-center justify-center shadow-xl">
-                        <span id="days" class="text-3xl md:text-5xl font-bold text-[#D4AF37] serif">00</span>
-                    </div>
-                    <span class="text-xs md:text-sm font-semibold mt-2 uppercase text-[#070B19]">Días</span>
-                </div>
-                <div class="flex flex-col items-center">
-                    <div class="w-16 h-16 md:w-24 md:h-24 bg-[#070B19] rounded-lg flex items-center justify-center shadow-xl">
-                        <span id="hours" class="text-3xl md:text-5xl font-bold text-[#D4AF37] serif">00</span>
-                    </div>
-                    <span class="text-xs md:text-sm font-semibold mt-2 uppercase text-[#070B19]">Horas</span>
-                </div>
-                <div class="flex flex-col items-center">
-                    <div class="w-16 h-16 md:w-24 md:h-24 bg-[#070B19] rounded-lg flex items-center justify-center shadow-xl">
-                        <span id="minutes" class="text-3xl md:text-5xl font-bold text-[#D4AF37] serif">00</span>
-                    </div>
-                    <span class="text-xs md:text-sm font-semibold mt-2 uppercase text-[#070B19]">Minutos</span>
-                </div>
-                <div class="flex flex-col items-center">
-                    <div class="w-16 h-16 md:w-24 md:h-24 bg-[#070B19] rounded-lg flex items-center justify-center shadow-xl">
-                        <span id="seconds" class="text-3xl md:text-5xl font-bold text-[#D4AF37] serif">00</span>
-                    </div>
-                    <span class="text-xs md:text-sm font-semibold mt-2 uppercase text-[#070B19]">Segundos</span>
-                </div>
-            </div>
-        </div>
-    </section>
+<!-- ============ CUENTA REGRESIVA ============ -->
+<style>
+.cuenta{text-align:center;background:linear-gradient(180deg,transparent,rgba(217,180,90,.07) 50%,transparent)}
+.cuenta h2{font-size:clamp(32px,6vw,48px)}
+.cuenta .sub{color:var(--suave);margin:10px 0 0}
+.reloj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,2vw,18px);max-width:620px;margin:36px auto 0}
+.celda{border:1px solid rgba(217,180,90,.35);border-radius:14px;padding:clamp(14px,3vw,24px) 4px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0))}
+.celda b{display:block;font:700 clamp(36px,9vw,64px)/1 'Cormorant Garamond',serif;font-variant-numeric:tabular-nums;color:var(--oro2)}
+.celda small{display:block;margin-top:8px;font-size:13px;color:var(--suave)}
+.celda b.tic{animation:tic .5s ease}
+@keyframes tic{from{opacity:.3;transform:translateY(-6px)}}
+</style>
+<section class="band cuenta">
+  <div class="col rev">
+    <h2 class="foil" id="cuentaTit">El gran día se acerca</h2>
+    <p class="sub" id="cuentaSub">Faltan muy poquito para celebrar juntos</p>
+    <div class="reloj" id="reloj">
+      <div class="celda"><b id="cd-d">00</b><small>días</small></div>
+      <div class="celda"><b id="cd-h">00</b><small>horas</small></div>
+      <div class="celda"><b id="cd-m">00</b><small>minutos</small></div>
+      <div class="celda"><b id="cd-s">00</b><small>segundos</small></div>
+    </div>
+  </div>
+</section>
 
-    <!-- MAPA Y UBICACIÓN -->
-    <section class="py-20 px-6 relative z-10 bg-[#040812]">
-        <div class="max-w-3xl mx-auto text-center reveal">
-            
-            <svg class="w-12 h-12 mx-auto mb-4 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
-            </svg>
+<!-- ============ CUÁNDO Y DÓNDE ============ -->
+<style>
+.lugar{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,40px);align-items:center;max-width:860px;margin:0 auto}
+.cal{width:150px;border-radius:14px;overflow:hidden;text-align:center;background:var(--marfil);color:var(--papel-tinta);box-shadow:0 20px 40px -14px rgba(0,0,0,.7)}
+.cal .top{background:var(--vino);color:#fbe9ee;font-size:14px;padding:8px 0;letter-spacing:.06em}
+.cal b{display:block;font:700 70px/1 'Cormorant Garamond',serif;padding-top:10px}
+.cal span{display:block;font-size:15px;padding:2px 0 14px;color:#5b6080}
+.lugar small{color:var(--oro);font-size:15px}
+.lugar h2{font-size:clamp(30px,5.5vw,44px);margin:6px 0 10px}
+.lugar p{margin:0;color:var(--suave)}
+.lugar p strong{color:var(--tinta);font-weight:500}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.mapa{max-width:860px;margin:36px auto 0;border-radius:18px;overflow:hidden;border:1px solid rgba(217,180,90,.45);aspect-ratio:16/8;position:relative;
+  background:repeating-linear-gradient(45deg,#0d1a36 0 14px,#0f1e3e 14px 28px);box-shadow:0 30px 60px -25px rgba(0,0,0,.8)}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.8) contrast(1.05)}
+@media(max-width:600px){.lugar{grid-template-columns:1fr;justify-items:center;text-align:center}.acciones{justify-content:center}.mapa{aspect-ratio:4/3}}
+</style>
+<section class="band" id="lugar">
+  <div class="lugar rev">
+    <div class="cal" aria-hidden="true"><div class="top" data-k="mes">Julio</div><b data-k="dia">09</b><span data-k="diaSemana">Viernes</span></div>
+    <div>
+      <small>Cuándo y dónde</small>
+      <h2 class="foil" data-k="lugar">Auditorio Colegio Esparza</h2>
+      <p><strong data-k="hora">9:45 a. m.</strong> · <span data-k="ciudad">Puebla, Pue.</span></p>
+      <div class="acciones">
+        <a class="btn lleno" id="lnkMapa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6a2.5 2.5 0 010 5.5z"/></svg>Cómo llegar</a>
+        <a class="btn" id="lnkCal" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>Agregar al calendario</a>
+      </div>
+    </div>
+  </div>
+  <div class="mapa rev"><iframe id="ifrMapa" title="Mapa del lugar" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+</section>
 
-            <h3 class="text-sm tracking-widest uppercase text-gray-400 mb-1">Recepción</h3>
-            <h2 class="text-3xl md:text-4xl gold-text serif mb-2">Auditorio Colegio Esparza</h2>
-            <p class="text-lg text-white mb-8">Puebla, Pue. • 09:45 AM</p>
-            
-            <div class="border border-[#D4AF37] rounded-xl overflow-hidden mb-8 relative pb-[60%] md:pb-[45%] h-0 shadow-2xl reveal-zoom">
-                <iframe 
-                    src="https://www.google.com/maps?q=Auditorio+Colegio+Esparza+Puebla&output=embed" 
-                    class="absolute top-0 left-0 w-full h-full border-0 grayscale-[20%]" 
-                    allowfullscreen="" 
-                    loading="lazy">
-                </iframe>
-            </div>
-            
-            <a href="https://www.google.com/maps/search/Auditorio+Colegio+Esparza+Puebla" target="_blank" class="inline-flex items-center gap-2 border-2 border-[#D4AF37] text-[#D4AF37] hover:bg-[#D4AF37] hover:text-black transition-colors px-8 py-3 rounded-full font-bold uppercase tracking-widest text-sm">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" /></svg>
-                Ver Ubicación
-            </a>
-        </div>
-    </section>
+<!-- ============ PROGRAMA ============ -->
+<style>
+.prog h2{text-align:center;font-size:clamp(46px,9vw,70px);color:var(--oro2)}
+.lista{list-style:none;margin:40px auto 0;padding:0;max-width:600px;position:relative}
+.lista::before{content:"";position:absolute;left:118px;top:10px;bottom:10px;width:1px;background:linear-gradient(transparent,var(--oro),transparent)}
+.lista li{display:grid;grid-template-columns:100px 1fr;gap:36px;padding:16px 0;position:relative}
+.lista li::after{content:"";position:absolute;left:113px;top:26px;width:11px;height:11px;border-radius:50%;background:var(--noche);border:2px solid var(--oro);box-shadow:0 0 12px rgba(217,180,90,.6)}
+.lista time{font:700 26px/1.2 'Cormorant Garamond',serif;color:var(--oro2);text-align:right;white-space:nowrap}
+.lista time small{display:block;font:400 13px 'Jost',sans-serif;color:var(--suave)}
+.lista h3{font-size:26px;font-weight:600;color:var(--tinta)}
+.lista p{margin:4px 0 0;color:var(--suave);font-size:16px}
+@media(max-width:480px){.lista::before{left:84px}.lista li{grid-template-columns:70px 1fr;gap:30px}.lista li::after{left:79px}.lista time{font-size:22px}.lista h3{font-size:23px}}
+</style>
+<section class="band prog">
+  <div class="col rev">
+    <h2 class="script">Programa</h2>
+    <ol class="lista" id="programa"></ol>
+  </div>
+</section>
 
-    <!-- PROGRAMA DEL EVENTO -->
-    <section class="py-20 px-6 relative z-10">
-        <div class="max-w-4xl mx-auto">
-            <h2 class="cursive text-5xl md:text-6xl text-center mb-16 gold-text drop-shadow-md reveal">Programa</h2>
-            
-            <div class="timeline-container">
-                
-                <div class="timeline-item reveal">
-                    <div class="timeline-dot"></div>
-                    <div class="left-content">
-                        <h3 class="text-2xl gold-text font-bold serif">09:45 AM</h3>
-                    </div>
-                    <div class="right-content">
-                        <h4 class="text-xl text-white font-medium mb-1">Recepción de Invitados</h4>
-                        <p class="text-gray-400 font-light text-sm">Llegada de familiares y alumnos.</p>
-                    </div>
-                </div>
-                
-                <div class="timeline-item reveal">
-                    <div class="timeline-dot"></div>
-                    <div class="left-content">
-                        <h4 class="text-xl text-white font-medium mb-1">Programa Cívico</h4>
-                        <p class="text-gray-400 font-light text-sm">Honores a la bandera y escolta.</p>
-                    </div>
-                    <div class="right-content">
-                        <h3 class="text-2xl gold-text font-bold serif">10:00 AM</h3>
-                    </div>
-                </div>
-                
-                <div class="timeline-item reveal">
-                    <div class="timeline-dot"></div>
-                    <div class="left-content">
-                        <h3 class="text-2xl gold-text font-bold serif">10:45 AM</h3>
-                    </div>
-                    <div class="right-content">
-                        <h4 class="text-xl text-white font-medium mb-1">Programa Social</h4>
-                        <p class="text-gray-400 font-light text-sm">Entrega de documentos y último pase.</p>
-                    </div>
-                </div>
-                
-                <div class="timeline-item reveal">
-                    <div class="timeline-dot"></div>
-                    <div class="left-content">
-                        <h4 class="text-xl text-white font-medium mb-1">Clausura</h4>
-                        <p class="text-gray-400 font-light text-sm">Mensaje de despedida oficial.</p>
-                    </div>
-                    <div class="right-content">
-                        <h3 class="text-2xl gold-text font-bold serif">12:30 PM</h3>
-                    </div>
-                </div>
+<!-- ============ GRADUADOS ============ -->
+<style>
+.grads{text-align:center;background:linear-gradient(180deg,transparent,#060d1d 20%,#060d1d 80%,transparent)}
+.grads h2{font-size:clamp(32px,6vw,48px)}
+.grads .sub{color:var(--suave);margin:10px 0 0}
+.nombres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px 24px;max-width:860px;margin:34px auto 0;text-align:left;counter-reset:n}
+.nombres li{list-style:none;display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid rgba(217,180,90,.15);font:500 21px/1.2 'Cormorant Garamond',serif;color:var(--tinta);
+  opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.nombres.on li{opacity:1;transform:none}
+.nombres li svg{width:16px;height:16px;flex:none;color:var(--oro)}
+.maestra{margin:34px auto 0;color:var(--suave)}
+.maestra b{display:block;font:600 26px 'Cormorant Garamond',serif;color:var(--oro2)}
+.muestra{font-size:13px;color:#7480a0;margin-top:20px}
+</style>
+<section class="band grads" id="graduados">
+  <div class="col rev" style="max-width:860px">
+    <h2 class="foil">Nuestros graduados</h2>
+    <p class="sub"><span data-k="grupoCorto">6° A</span> · <span id="totalAl">0</span> sueños que hoy despegan</p>
+    <ul class="nombres" id="nombres"></ul>
+    <p class="maestra">Maestra de grupo<b data-k="maestra">Profra. Laura Méndez Ruiz</b></p>
+    <p class="muestra" id="muestra">Lista de nombres de ejemplo — se cambia en la configuración.</p>
+  </div>
+</section>
 
-            </div>
-        </div>
-    </section>
+<!-- ============ CÓDIGO DE VESTIMENTA ============ -->
+<style>
+.vest{text-align:center}
+.vest .iconos{display:flex;justify-content:center;gap:28px;color:var(--oro);margin-bottom:18px}
+.vest .iconos svg{width:56px;height:56px}
+.vest small{color:var(--oro);font-size:15px}
+.vest h2{font-size:clamp(32px,6vw,46px);margin:6px 0 12px}
+.vest p{color:var(--suave);max-width:48ch;margin:0 auto}
+.paleta{display:flex;justify-content:center;gap:10px;margin-top:22px}
+.paleta i{width:30px;height:30px;border-radius:50%;box-shadow:0 0 0 2px var(--noche),0 0 0 3px rgba(217,180,90,.5)}
+</style>
+<section class="band vest">
+  <div class="col rev">
+    <div class="iconos" aria-hidden="true">
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 6l10 10 10-10M22 6L12 12v46h40V12L42 6M32 16v42M26 22l6 6 6-6M27 34h2M27 42h2"/></svg>
+      <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M25 4v10l-5 12 8 6-14 28h36L36 32l8-6-5-12V4M25 14c4 3 10 3 14 0"/></svg>
+    </div>
+    <small>Código de vestimenta</small>
+    <h2 class="foil" data-k="vestimenta">Formal</h2>
+    <p data-k="vestNota">Te sugerimos tonos elegantes para acompañar a nuestros graduados en su gran día.</p>
+    <div class="paleta" id="paleta" aria-label="Colores sugeridos"></div>
+  </div>
+</section>
 
-    <!-- DRESS CODE -->
-    <section class="py-16 px-6 relative z-10 bg-[#040812] border-t border-b border-[#D4AF37] border-opacity-10 text-center">
-        <div class="max-w-2xl mx-auto reveal-zoom">
-            <svg class="w-12 h-12 mx-auto mb-4 text-[#D4AF37]" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 10.5h.375c.621 0 1.125.504 1.125 1.125v2.25c0 .621-.504 1.125-1.125 1.125H21M4.5 10.5v10.5a2.25 2.25 0 002.25 2.25h10.5a2.25 2.25 0 002.25-2.25V10.5m-15 0h15m-15 0h-.375c-.621 0-1.125.504-1.125 1.125v2.25c0 .621.504 1.125 1.125 1.125H4.5M10.5 8.25v2.25m3-2.25v2.25m-6.75-2.25h.375c.621 0 1.125-.504 1.125-1.125V5.25C8.25 4.629 8.754 4.125 9.375 4.125h5.25c.621 0 1.125.504 1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125h.375" />
-            </svg>
-            <h3 class="text-sm tracking-widest uppercase text-gray-400 mb-2">Dress Code</h3>
-            <h2 class="text-3xl gold-text serif mb-4">Vestimenta Formal</h2>
-            <p class="text-gray-400 font-light">Para hacer de este evento algo inolvidable, te sugerimos asistir con vestimenta formal de gala.</p>
-        </div>
-    </section>
+<!-- ============ CONFIRMAR + FINAL ============ -->
+<style>
+.final{text-align:center;padding-bottom:60px}
+.final .script{font-size:clamp(54px,12vw,96px);color:var(--oro2);line-height:1}
+.final p{color:var(--suave);max-width:46ch;margin:14px auto 0}
+.final .acciones{justify-content:center;margin-top:28px}
+.tel{display:block;margin-top:12px;font-size:14px;color:#7f8aa6}
+footer{position:relative;z-index:2;text-align:center;padding:40px 20px 50px;border-top:1px solid rgba(217,180,90,.15);color:#7f8aa6;font-size:14px}
+footer img{width:64px;height:64px;border-radius:50%;background:#fff;padding:2px;box-shadow:0 0 0 1px var(--oro);display:block;margin:0 auto 12px}
+</style>
+<section class="band final">
+  <div class="col rev">
+    <span class="script">¡Te esperamos!</span>
+    <p>Gracias por ser parte de nuestro camino. Celebremos juntos este logro.</p>
+    <div class="acciones">
+      <a class="btn lleno" id="lnkWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.8-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2z"/></svg>Confirmar asistencia</a>
+      <button class="btn" id="lanzar" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L1 9l11 6 9-4.9V17h2V9L12 3zM5 13.2v4L12 21l7-3.8v-4L12 17l-7-3.8z"/></svg>¡Lanzar birretes!</button>
+    </div>
+    <span class="tel" id="telTxt"></span>
+  </div>
+</section>
+<footer>
+  <img src="LOGO.jpg" alt="">
+  <span data-k="nivel">Escuela Primaria</span> <span data-k="escuela">Ricardo Flores Magón</span> · <span data-k="turno">Turno Vespertino</span><br>
+  Generación <span data-k="generacion">2021 – 2027</span> · <span data-k="grupoCorto">6° A</span>
+</footer>
 
-    <!-- FOOTER -->
-    <footer class="py-12 text-center relative z-10">
-        <h2 class="cursive text-4xl text-[#D4AF37] mb-2">¡No faltes!</h2>
-        <p class="text-gray-500 font-light tracking-widest text-[10px] md:text-xs uppercase">Generación 2021-2027 • Esc. Prim. Ricardo Flores Magón</p>
-    </footer>
+<script>
+{
+/* =====================================================================
+   CONFIGURACIÓN — cambia solo esta parte para cada grupo
+   Tip: puedes personalizar el destinatario con el enlace:
+        tupagina.com/?para=Familia%20López
+   ===================================================================== */
+const CONFIG = {
+  escuela:   "Ricardo Flores Magón",
+  nivel:     "Escuela Primaria",
+  turno:     "Turno Vespertino",
+  generacion:"2021 – 2027",
+  grupo:     "Sexto grado · Grupo A",
+  grupoCorto:"6° A",
+  maestra:   "Profra. Laura Méndez Ruiz",
+  frase:     "“Seis años de aprender, jugar y crecer juntos. Hoy cerramos un capítulo y abrimos todos los demás.”",
+  // Fecha y hora del evento (hora del centro de México)
+  fecha:     "2027-07-09T09:45:00-06:00",
+  fin:       "2027-07-09T13:00:00-06:00",
+  lugar:     "Auditorio Colegio Esparza",
+  ciudad:    "Puebla, Pue.",
+  mapa:      "Auditorio Colegio Esparza Puebla",   // texto que se busca en Google Maps
+  vestimenta:"Formal",
+  vestNota:  "Te sugerimos tonos elegantes para acompañar a nuestros graduados en su gran día.",
+  colores:   ["#0b1b3f","#6b1d2f","#2f4f3a","#c9b48a","#1d1d1f"],
+  whatsapp:  "",   // ej. "5212221234567" (con 52 + número). Vacío = se oculta el botón
+  programa: [
+    ["9:45",  "a. m.", "Recepción de invitados", "Llegada de familias y alumnos."],
+    ["10:00", "a. m.", "Programa cívico",        "Honores a la bandera y escolta."],
+    ["10:45", "a. m.", "Programa social",        "Entrega de documentos y último pase de lista."],
+    ["12:30", "p. m.", "Clausura",               "Mensaje de despedida y foto de generación."]
+  ],
+  alumnos: [
+    "Valeria Hernández Cruz","Santiago Ramírez López","Ximena Flores Aguilar","Mateo Sánchez Pérez",
+    "Regina Torres Morales","Emiliano García Ortiz","Camila Jiménez Ruiz","Diego Martínez Vázquez",
+    "Renata Castillo Reyes","Leonardo Gómez Díaz","Sofía Romero Mendoza","Sebastián Cruz Herrera",
+    "Fernanda Vargas Ríos","Iker Domínguez Silva","Natalia Ortega Luna","Gael Rojas Navarro"
+  ],
+  alumnosDeEjemplo: true   // ponlo en false cuando pongas los nombres reales
+};
+/* ===================================================================== */
 
-    <!-- SCRIPTS (Animaciones y Reloj) -->
-    <script>
-        // --- 1. ANIMACIONES AL HACER SCROLL ---
-        function reveal() {
-            var reveals = document.querySelectorAll(".reveal, .reveal-zoom");
-            for (var i = 0; i < reveals.length; i++) {
-                var windowHeight = window.innerHeight;
-                var elementTop = reveals[i].getBoundingClientRect().top;
-                var elementVisible = 100;
-                
-                if (elementTop < windowHeight - elementVisible) {
-                    reveals[i].classList.add("active");
-                }
-            }
-        }
-        window.addEventListener("scroll", reveal);
-        reveal();
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // --- 2. CUENTA REGRESIVA ---
-        const countDownDate = new Date("Jul 9, 2027 09:45:00").getTime();
+// --- Fechas derivadas ---
+const ev = new Date(CONFIG.fecha), fin = new Date(CONFIG.fin);
+const fmt = o => new Intl.DateTimeFormat('es-MX', {timeZone:'America/Mexico_City', ...o}).format(ev);
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const datos = {
+  ...CONFIG,
+  dia: fmt({day:'2-digit'}), mes: cap(fmt({month:'long'})), anio: fmt({year:'numeric'}),
+  diaSemana: cap(fmt({weekday:'long'})), hora: fmt({hour:'numeric', minute:'2-digit'})
+};
 
-        const x = setInterval(function() {
-            const now = new Date().getTime();
-            const distance = countDownDate - now;
+// --- Invitado personalizado (?para=Familia López  o  #para=...) ---
+let para = new URLSearchParams(location.search).get('para');
+if (!para && location.hash.startsWith('#para=')) para = decodeURIComponent(location.hash.slice(6));
+datos.invitado = para ? para.trim().slice(0, 60) : null;
 
-            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+document.querySelectorAll('[data-k]').forEach(el => {
+  const k = el.dataset.k;
+  if (k === 'invitado') { el.textContent = datos.invitado || (el.closest('.papel') ? 'familia' : 'Ti y tu familia'); return; }
+  if (datos[k] != null) el.textContent = datos[k];
+});
+document.title = `Graduación ${CONFIG.grupoCorto} · ${CONFIG.escuela}`;
 
-            document.getElementById("days").innerHTML = days < 10 ? "0" + days : days;
-            document.getElementById("hours").innerHTML = hours < 10 ? "0" + hours : hours;
-            document.getElementById("minutes").innerHTML = minutes < 10 ? "0" + minutes : minutes;
-            document.getElementById("seconds").innerHTML = seconds < 10 ? "0" + seconds : seconds;
+// --- Programa ---
+$('#programa').innerHTML = CONFIG.programa.map(([h, ap, t, d]) =>
+  `<li><time>${esc(h)}<small>${esc(ap)}</small></time><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></li>`).join('');
 
-            if (distance < 0) {
-                clearInterval(x);
-                document.getElementById("days").innerHTML = "00";
-                document.getElementById("hours").innerHTML = "00";
-                document.getElementById("minutes").innerHTML = "00";
-                document.getElementById("seconds").innerHTML = "00";
-            }
-        }, 1000);
+// --- Graduados ---
+const estrella = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 6.6L21 9.3l-5 4.4 1.5 6.8L12 17l-5.5 3.5L8 13.7 3 9.3l6.4-.7z"/></svg>';
+if (CONFIG.alumnos.length) {
+  $('#nombres').innerHTML = CONFIG.alumnos.map((n, i) => `<li style="transition-delay:${i * 45}ms">${estrella}${esc(n)}</li>`).join('');
+  $('#totalAl').textContent = CONFIG.alumnos.length;
+  if (!CONFIG.alumnosDeEjemplo) $('#muestra').remove();
+} else $('#graduados').remove();
 
-        // --- 3. ESTRELLITAS ANIMADAS DE FONDO ---
-        const canvas = document.getElementById('confetti');
-        const ctx = canvas.getContext('2d');
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
+// --- Paleta de vestimenta ---
+$('#paleta').innerHTML = CONFIG.colores.map(c => `<i style="background:${esc(c)}"></i>`).join('');
 
-        let particles = [];
-        const particleCount = 70; // Cantidad de estrellitas
+// --- Mapa y calendario ---
+const q = encodeURIComponent(CONFIG.mapa);
+$('#lnkMapa').href = `https://www.google.com/maps/search/?api=1&query=${q}`;
+$('#ifrMapa').src = `https://www.google.com/maps?q=${q}&output=embed`;
+const gcal = d => d.toISOString().replace(/[-:]|\.\d{3}/g, '');
+$('#lnkCal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+  + '&text=' + encodeURIComponent(`Graduación ${CONFIG.grupoCorto} · ${CONFIG.escuela}`)
+  + '&dates=' + gcal(ev) + '/' + gcal(fin)
+  + '&location=' + encodeURIComponent(`${CONFIG.lugar}, ${CONFIG.ciudad}`)
+  + '&details=' + encodeURIComponent(`Ceremonia de graduación, generación ${CONFIG.generacion}.`);
 
-        for (let i = 0; i < particleCount; i++) {
-            particles.push({
-                x: Math.random() * canvas.width,
-                y: Math.random() * canvas.height,
-                r: Math.random() * 2.5 + 0.5, // Tamaño de las estrellas
-                dx: Math.random() * 0.5 - 0.25, // Movimiento horizontal suave
-                dy: Math.random() * 1.5 + 0.5, // Velocidad de caída
-                color: ['#D4AF37', '#FFDF73', '#FBF5B7', '#ffffff'][Math.floor(Math.random() * 4)] // Tonos dorados y blancos
-            });
-        }
+// --- WhatsApp ---
+if (CONFIG.whatsapp) {
+  const msg = `¡Hola! ${datos.invitado ? datos.invitado + ' confirma' : 'Confirmo'} asistencia a la graduación del ${CONFIG.grupoCorto} (${datos.dia} de ${datos.mes}).`;
+  $('#lnkWa').href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+  $('#telTxt').textContent = 'WhatsApp: +' + CONFIG.whatsapp;
+} else $('#lnkWa').remove();
 
-        function drawConfetti() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach(p => {
-                ctx.beginPath();
-                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                ctx.fillStyle = p.color;
-                ctx.shadowBlur = 10;
-                ctx.shadowColor = p.color; // Efecto de brillo
-                ctx.fill();
-                
-                p.y += p.dy;
-                p.x += p.dx;
-                
-                // Si salen de la pantalla, vuelven a caer desde arriba
-                if (p.y > canvas.height) {
-                    p.y = -10;
-                    p.x = Math.random() * canvas.width;
-                }
-            });
-            requestAnimationFrame(drawConfetti);
-        }
-        drawConfetti();
+// --- Cuenta regresiva ---
+const ids = ['d', 'h', 'm', 's'].map(x => $('#cd-' + x));
+let previo = [];
+function tick() {
+  let ms = ev - Date.now();
+  if (ms <= 0) {
+    clearInterval(reloj);
+    const pasado = Date.now() > fin;
+    $('#cuentaTit').textContent = pasado ? '¡Lo logramos!' : '¡Hoy es el gran día!';
+    $('#cuentaSub').textContent = pasado ? 'Gracias por acompañarnos en este día tan especial.' : 'Te esperamos con mucha emoción.';
+    $('#reloj').hidden = true; return;
+  }
+  const v = [Math.floor(ms / 864e5), Math.floor(ms / 36e5) % 24, Math.floor(ms / 6e4) % 60, Math.floor(ms / 1e3) % 60];
+  v.forEach((n, i) => {
+    if (n === previo[i]) return;
+    const el = ids[i]; el.textContent = String(n).padStart(2, '0');
+    el.classList.remove('tic'); void el.offsetWidth; el.classList.add('tic');
+  });
+  previo = v;
+}
+const reloj = setInterval(tick, 1000); tick();
 
-        // Ajustar al girar la pantalla del celular
-        window.addEventListener('resize', () => {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        });
-    </script>
+// --- Aparición al hacer scroll ---
+const vista = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('on'); vista.unobserve(e.target); }
+}), {threshold: .15});
+document.querySelectorAll('.rev, .nombres').forEach(el => vista.observe(el));
+
+// --- Polvo dorado de fondo ---
+const cp = $('#polvo'), xp = cp.getContext('2d');
+const dpr = Math.min(devicePixelRatio || 1, 2);
+let W, H;
+function medir() {
+  W = innerWidth; H = innerHeight;
+  [cp, $('#fiesta')].forEach(c => { c.width = W * dpr; c.height = H * dpr; c.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0); });
+}
+medir(); addEventListener('resize', medir);
+const brillo = document.createElement('canvas'); brillo.width = brillo.height = 32;
+{ const g = brillo.getContext('2d'), r = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+  r.addColorStop(0, 'rgba(255,240,200,1)'); r.addColorStop(.25, 'rgba(230,190,100,.7)'); r.addColorStop(1, 'rgba(217,180,90,0)');
+  g.fillStyle = r; g.fillRect(0, 0, 32, 32); }
+const motas = Array.from({length: innerWidth < 600 ? 38 : 70}, () => ({
+  x: Math.random() * innerWidth, y: Math.random() * innerHeight, r: Math.random() * 7 + 3,
+  vy: Math.random() * .35 + .1, vx: Math.random() * .3 - .15, f: Math.random() * 6.28
+}));
+function polvo(t) {
+  xp.clearRect(0, 0, W, H);
+  for (const p of motas) {
+    p.y += p.vy; p.x += p.vx + Math.sin(t / 2000 + p.f) * .15;
+    if (p.y > H + 10) { p.y = -10; p.x = Math.random() * W; }
+    xp.globalAlpha = .45 + Math.sin(t / 600 + p.f) * .35;
+    xp.drawImage(brillo, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+  }
+  requestAnimationFrame(polvo);
+}
+if (!reduce) requestAnimationFrame(polvo);
+
+// --- Lluvia de birretes y confeti ---
+const cf = $('#fiesta'), xf = cf.getContext('2d');
+let piezas = [], andando = false;
+const tonos = ['#f3dfa2', '#d9b45a', '#fbf6ea', '#b03250', '#c99d3f'];
+function lanzar(n = 110) {
+  if (reduce) return;
+  for (let i = 0; i < n; i++) {
+    const lado = i % 2 ? 1 : -1, birrete = Math.random() < .3;
+    piezas.push({
+      x: W / 2 + lado * W * (.15 + Math.random() * .3), y: H + 20,
+      vx: -lado * (Math.random() * 4 + 1) + (Math.random() - .5) * 3, vy: -(Math.random() * 9 + H / 70),
+      r: Math.random() * 6.28, vr: (Math.random() - .5) * .25, s: birrete ? 20 + Math.random() * 10 : 6 + Math.random() * 5,
+      c: tonos[i % tonos.length], b: birrete, o: 1
+    });
+  }
+  if (!andando) { andando = true; requestAnimationFrame(fiesta); }
+}
+function dibBirrete(p) {
+  const s = p.s;
+  xf.fillStyle = '#0d1630'; xf.beginPath(); xf.moveTo(-s * .45, 0); xf.lineTo(s * .45, 0); xf.lineTo(s * .38, s * .45); xf.lineTo(-s * .38, s * .45); xf.fill();
+  xf.fillStyle = '#14214a'; xf.strokeStyle = '#d9b45a'; xf.lineWidth = 1.2;
+  xf.beginPath(); xf.moveTo(0, -s * .45); xf.lineTo(s, 0); xf.lineTo(0, s * .3); xf.lineTo(-s, 0); xf.closePath(); xf.fill(); xf.stroke();
+  xf.strokeStyle = '#f3dfa2'; xf.lineWidth = 1.5; xf.beginPath(); xf.moveTo(0, -s * .07); xf.lineTo(s * .7, s * .1); xf.lineTo(s * .7, s * .7); xf.stroke();
+  xf.fillStyle = '#f3dfa2'; xf.fillRect(s * .62, s * .65, s * .16, s * .3);
+}
+function fiesta() {
+  xf.clearRect(0, 0, W, H);
+  piezas = piezas.filter(p => p.y < H + 60 && p.o > 0);
+  for (const p of piezas) {
+    p.vy += .18; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+    if (p.vy > 0) { p.vx += Math.sin(p.y / 30) * .05; p.vy = Math.min(p.vy, p.b ? 4.5 : 3.2); }
+    xf.save(); xf.translate(p.x, p.y); xf.rotate(p.b ? Math.sin(p.r) * .5 : p.r); xf.globalAlpha = p.o;
+    if (p.b) dibBirrete(p); else { xf.fillStyle = p.c; xf.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2 * Math.abs(Math.cos(p.r * 2)) + 1); }
+    xf.restore();
+  }
+  if (piezas.length) requestAnimationFrame(fiesta); else { andando = false; xf.clearRect(0, 0, W, H); }
+}
+$('#lanzar').addEventListener('click', () => lanzar(140));
+
+// --- Abrir el sobre ---
+const sobre = $('#sobre');
+function abrir(rapido) {
+  if (sobre.classList.contains('abre')) return;
+  sobre.classList.add('abre');
+  const t = rapido || reduce ? 0 : 1900;
+  setTimeout(() => {
+    sobre.classList.add('fuera'); document.body.classList.remove('cerrado');
+    document.querySelectorAll('.hero .rev').forEach(e => e.classList.add('on'));
+    if (!rapido) lanzar();
+    setTimeout(() => sobre.remove(), 1100);
+  }, t);
+  try { sessionStorage.setItem('invAbierta', '1'); } catch (e) {}
+}
+$('#abrir').addEventListener('click', () => abrir(false));
+sobre.querySelector('.env').addEventListener('click', e => { if (e.target.id !== 'abrir') abrir(false); });
+let ya = false; try { ya = sessionStorage.getItem('invAbierta') === '1'; } catch (e) {}
+if (ya) abrir(true);
+}
+</script>
 </body>
 </html>
